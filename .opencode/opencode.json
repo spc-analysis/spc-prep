@@ -1,0 +1,38 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "references": {
+    "spc-tools": {
+      "path": "../spc-tools",
+      "description": "hub: spc_tools"
+    },
+    "spc-core": {
+      "path": "../spc-core",
+      "description": "library: spc_core"
+    },
+    "parametric-charts": {
+      "path": "../parametric-charts",
+      "description": "library: ShCC"
+    },
+    "nonparametric-charts": {
+      "path": "../nonparametric-charts",
+      "description": "library: nonparametric_charts"
+    }
+  },
+  "permissions": [
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean -fd *",
+      "effect": "deny"
+    }
+  ]
+}

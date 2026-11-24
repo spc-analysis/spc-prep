@@ -1,0 +1,162 @@
+{
+ "schema": 1,
+ "repo": "prep",
+ "meta": {
+  "root": "/home/nebolsinvasili/repo/spc-prep",
+  "package": "spc_prep",
+  "head": null,
+  "modules": 1,
+  "charts": 0,
+  "tests": 0,
+  "examples": 0,
+  "tests_collected": 0,
+  "repo": "prep",
+  "generated": "2026-11-24",
+  "curated": 6,
+  "plan_nodes": 0,
+  "nodes": 7,
+  "edges": 6,
+  "plan_scope": [
+   "prep-explore",
+   "prep-loading",
+   "prep-phase1",
+   "prep-quality",
+   "prep-transforms",
+   "prep-validation"
+  ],
+  "warnings": [],
+  "drift": 0
+ },
+ "nodes": [
+  {
+   "id": "prep-explore",
+   "kind": "plan",
+   "label": "Разведочный анализ: PCA, иерархическая кластеризация, силуэт, ARI",
+   "repo": "prep",
+   "status": "planned",
+   "group": "prep",
+   "deps": [
+    "prep-quality"
+   ],
+   "description": "Кластеризация лет по 34 коэффициентам уже написана в spc-tools/experiments/year-clustering/year_clustering.py (PCA, Ward, K-Means++, силуэт, ARI без scikit-learn). Переносится в пакет с тестами и возможностью переиспользования.",
+   "wave": 1
+  },
+  {
+   "id": "prep-loading",
+   "kind": "plan",
+   "label": "Загрузка данных: кодировки, разделители, десятичная запятая",
+   "repo": "prep",
+   "status": "planned",
+   "group": "prep",
+   "description": "Сейчас DataLoader живёт в spc-tools/src/spc_tools/utils/data_loader.py и в двух библиотеках карт. Переносится сюда с тестами на русские CSV с BOM и запятой в качестве десятичного разделителя.",
+   "wave": 0
+  },
+  {
+   "id": "prep-phase1",
+   "kind": "plan",
+   "label": "Подготовка данных Phase I",
+   "repo": "prep",
+   "status": "planned",
+   "group": "prep",
+   "deps": [
+    "prep-explore",
+    "prep-quality"
+   ],
+   "theory": {
+    "book": "chak",
+    "section": "3.12"
+   },
+   "description": "Отбор опорных подгрупп, оценка параметров процесса, исключение особых причин до построения контрольных границ.",
+   "wave": 2
+  },
+  {
+   "id": "prep-quality",
+   "kind": "plan",
+   "label": "Качество данных: заборы IQR, выбросы, сводка",
+   "repo": "prep",
+   "status": "planned",
+   "group": "prep",
+   "deps": [
+    "prep-validation"
+   ],
+   "description": "iqr_fences, find_iqr_outliers, winsorize, замена медианой подгруппы, сводка набора. Переносится из spc-tools/utils/data_quality.py.",
+   "wave": 0
+  },
+  {
+   "id": "prep-transforms",
+   "kind": "plan",
+   "label": "Нормализующие преобразования (Джонсон, Пирсон)",
+   "repo": "prep",
+   "status": "planned",
+   "group": "prep",
+   "deps": [
+    "prep-quality"
+   ],
+   "theory": {
+    "book": "kly",
+    "section": "4.6"
+   },
+   "description": "Подбор преобразования к нормальности — подготовка данных перед картами Шухарта. Пересекается с s-transform в spc-core: там преобразование как часть основ, здесь — процедура подбора под данные.",
+   "wave": 1
+  },
+  {
+   "id": "prep-validation",
+   "kind": "plan",
+   "label": "Валидация схемы и подгрупп",
+   "repo": "prep",
+   "status": "planned",
+   "group": "prep",
+   "deps": [
+    "prep-loading"
+   ],
+   "description": "DataPreprocessor: пропуски, лишний индексный столбец, согласованность размера подгруппы. Переносится из spc-tools.",
+   "wave": 0
+  },
+  {
+   "id": "prep.spc_prep.__init__",
+   "kind": "module",
+   "label": "src/spc_prep/__init__.py",
+   "repo": "prep",
+   "status": "implemented",
+   "group": "prep",
+   "path": "src/spc_prep/__init__.py",
+   "lines": [
+    1,
+    9
+   ],
+   "snippet": "\"\"\"Предварительный анализ и подготовка данных для контрольных карт.\n\nПакет — каркас. Модули переносятся из ``spc_tools`` и\n``spc-tools/experiments/year-clustering`` отдельным майлстоуном.\n\"\"\"\n\n__all__ = [\"__version__\"]\n\n__version__ = \"0.1.0\""
+  }
+ ],
+ "edges": [
+  {
+   "source": "prep-explore",
+   "target": "prep-phase1",
+   "kind": "depends_on"
+  },
+  {
+   "source": "prep-loading",
+   "target": "prep-validation",
+   "kind": "depends_on"
+  },
+  {
+   "source": "prep-quality",
+   "target": "prep-explore",
+   "kind": "depends_on"
+  },
+  {
+   "source": "prep-quality",
+   "target": "prep-phase1",
+   "kind": "depends_on"
+  },
+  {
+   "source": "prep-quality",
+   "target": "prep-transforms",
+   "kind": "depends_on"
+  },
+  {
+   "source": "prep-validation",
+   "target": "prep-quality",
+   "kind": "depends_on"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "repo": "prep",
+ "generated": "2026-11-24",
+ "items": [
+  {
+   "id": "prep-loading",
+   "label": "Загрузка данных: кодировки, разделители, десятичная запятая",
+   "group": "prep",
+   "wave": 0,
+   "status": "planned",
+   "score": 5.67,
+   "blocked_by": [],
+   "components": {
+    "readiness": 6.0,
+    "unblocks": 2.0,
+    "evidence": -1.0,
+    "pressure": 0.0,
+    "wave": 0.0,
+    "effort": -1.33
+   },
+   "why": "зависимости готовы; разблокирует 1; источника нет; волна 0"
+  },
+  {
+   "id": "prep-quality",
+   "label": "Качество данных: заборы IQR, выбросы, сводка",
+   "group": "prep",
+   "wave": 0,
+   "status": "planned",
+   "score": -0.33,
+   "blocked_by": [
+    "prep-validation"
+   ],
+   "components": {
+    "readiness": -4.0,
+    "unblocks": 6.0,
+    "evidence": -1.0,
+    "pressure": 0.0,
+    "wave": 0.0,
+    "effort": -1.33
+   },
+   "why": "заблокировано: prep-validation; разблокирует 3; источника нет; волна 0"
+  },
+  {
+   "id": "prep-explore",
+   "label": "Разведочный анализ: PCA, иерархическая кластеризация, силуэт, ARI",
+   "group": "prep",
+   "wave": 1,
+   "status": "planned",
+   "score": -2.83,
+   "blocked_by": [
+    "prep-quality"
+   ],
+   "components": {
+    "readiness": -4.0,
+    "unblocks": 2.0,
+    "evidence": -1.0,
+    "pressure": 0.0,
+    "wave": 1.5,
+    "effort": -1.33
+   },
+   "why": "заблокировано: prep-quality; разблокирует 1; источника нет; волна 1"
+  },
+  {
+   "id": "prep-validation",
+   "label": "Валидация схемы и подгрупп",
+   "group": "prep",
+   "wave": 0,
+   "status": "planned",
+   "score": -4.33,
+   "blocked_by": [
+    "prep-loading"
+   ],
+   "components": {
+    "readiness": -4.0,
+    "unblocks": 2.0,
+    "evidence": -1.0,
+    "pressure": 0.0,
+    "wave": 0.0,
+    "effort": -1.33
+   },
+   "why": "заблокировано: prep-loading; разблокирует 1; источника нет; волна 0"
+  },
+  {
+   "id": "prep-transforms",
+   "label": "Нормализующие преобразования (Джонсон, Пирсон)",
+   "group": "prep",
+   "wave": 1,
+   "status": "planned",
+   "score": -4.83,
+   "blocked_by": [
+    "prep-quality"
+   ],
+   "components": {
+    "readiness": -4.0,
+    "unblocks": 0.0,
+    "evidence": -1.0,
+    "pressure": 0.0,
+    "wave": 1.5,
+    "effort": -1.33
+   },
+   "why": "заблокировано: prep-quality; разблокирует 0; источника нет; волна 1"
+  },
+  {
+   "id": "prep-phase1",
+   "label": "Подготовка данных Phase I",
+   "group": "prep",
+   "wave": 2,
+   "status": "planned",
+   "score": -10.33,
+   "blocked_by": [
+    "prep-explore",
+    "prep-quality"
+   ],
+   "components": {
+    "readiness": -8.0,
+    "unblocks": 0.0,
+    "evidence": -1.0,
+    "pressure": 0.0,
+    "wave": 0.0,
+    "effort": -1.33
+   },
+   "why": "заблокировано: prep-explore, prep-quality; разблокирует 0; источника нет; волна 2"
+  }
+ ],
+ "drift": []
+}

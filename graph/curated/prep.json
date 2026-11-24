@@ -1,0 +1,69 @@
+{
+  "repo": "prep",
+  "title": "Предварительный анализ и подготовка данных",
+  "owns_plan": ["prep-loading", "prep-validation", "prep-quality", "prep-explore", "prep-transforms", "prep-phase1"],
+  "nodes": [
+    {
+      "id": "prep-loading",
+      "kind": "plan",
+      "label": "Загрузка данных: кодировки, разделители, десятичная запятая",
+      "group": "prep",
+      "status": "planned",
+      "wave": 0,
+      "description": "Сейчас DataLoader живёт в spc-tools/src/spc_tools/utils/data_loader.py и в двух библиотеках карт. Переносится сюда с тестами на русские CSV с BOM и запятой в качестве десятичного разделителя.",
+      "deps": []
+    },
+    {
+      "id": "prep-validation",
+      "kind": "plan",
+      "label": "Валидация схемы и подгрупп",
+      "group": "prep",
+      "status": "planned",
+      "wave": 0,
+      "description": "DataPreprocessor: пропуски, лишний индексный столбец, согласованность размера подгруппы. Переносится из spc-tools.",
+      "deps": ["prep-loading"]
+    },
+    {
+      "id": "prep-quality",
+      "kind": "plan",
+      "label": "Качество данных: заборы IQR, выбросы, сводка",
+      "group": "prep",
+      "status": "planned",
+      "wave": 0,
+      "description": "iqr_fences, find_iqr_outliers, winsorize, замена медианой подгруппы, сводка набора. Переносится из spc-tools/utils/data_quality.py.",
+      "deps": ["prep-validation"]
+    },
+    {
+      "id": "prep-explore",
+      "kind": "plan",
+      "label": "Разведочный анализ: PCA, иерархическая кластеризация, силуэт, ARI",
+      "group": "prep",
+      "status": "planned",
+      "wave": 1,
+      "description": "Кластеризация лет по 34 коэффициентам уже написана в spc-tools/experiments/year-clustering/year_clustering.py (PCA, Ward, K-Means++, силуэт, ARI без scikit-learn). Переносится в пакет с тестами и возможностью переиспользования.",
+      "deps": ["prep-quality"]
+    },
+    {
+      "id": "prep-transforms",
+      "kind": "plan",
+      "label": "Нормализующие преобразования (Джонсон, Пирсон)",
+      "group": "prep",
+      "status": "planned",
+      "wave": 1,
+      "description": "Подбор преобразования к нормальности — подготовка данных перед картами Шухарта. Пересекается с s-transform в spc-core: там преобразование как часть основ, здесь — процедура подбора под данные.",
+      "theory": {"book": "kly", "section": "4.6"},
+      "deps": ["prep-quality"]
+    },
+    {
+      "id": "prep-phase1",
+      "kind": "plan",
+      "label": "Подготовка данных Phase I",
+      "group": "prep",
+      "status": "planned",
+      "wave": 2,
+      "description": "Отбор опорных подгрупп, оценка параметров процесса, исключение особых причин до построения контрольных границ.",
+      "theory": {"book": "chak", "section": "3.12"},
+      "deps": ["prep-explore", "prep-quality"]
+    }
+  ]
+}

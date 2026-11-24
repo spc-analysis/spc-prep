@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "profile": "harness/profiles/prep.json",
+  "files": {
+    ".opencode/agents/prep-engineer.md": "252bf89dfac6e86018723550b210c6414b646c2b786ee79c4b988a9764e2208f",
+    ".opencode/rules/graph-first.md": "9179f9210778b70a2ce89ea29b24467a63f8b71be142744027837cd6b7eb8f93",
+    ".opencode/rules/repo-scope.md": "3ffdd19783fca3a8a24af1492a4634f5efec1bd06711a2e3dc28fcaeecc76af5",
+    ".opencode/rules/reproducibility.md": "8a9fcb9baedddccdd4b09d2cba43efdf10dfbcde3015b67a8c51d6093e63a066",
+    "AGENTS.md": "8d1dd1aff30d171221a07fe71929d27aa8d537a5627849985005667e342cc27e",
+    ".opencode/opencode.json": "1a07e1b487db40063c38d7bc210d9fc4dacf6f4f2ebdd9c6be1f0050fcfa14f6",
+    ".gitignore": "6ae8bdf889f99b2060a18b9d4efe1599295bf67dfbdba03b4902972e8ab2ffac"
+  }
+}
